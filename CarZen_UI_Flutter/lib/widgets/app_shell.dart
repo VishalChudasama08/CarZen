@@ -828,6 +828,7 @@ class _AdminScaffoldState extends State<_AdminScaffold> {
           onLogout: _logout,
           current: page.section,
         );
+        final body = MediaQuery.removePadding(context: context, removeTop: true, child: page.body);
         if (width < Breakpoints.medium) {
           return _ExitConfirmScope(
             scaffoldKey: _scaffoldKey,
@@ -844,7 +845,7 @@ class _AdminScaffoldState extends State<_AdminScaffold> {
               ),
               floatingActionButton: page.floatingActionButton,
               bottomNavigationBar: page.bottomBar,
-              body: Column(children: [header, Expanded(child: page.body)]),
+              body: Column(children: [header, Expanded(child: body)]),
             ),
           );
         }
@@ -859,7 +860,7 @@ class _AdminScaffoldState extends State<_AdminScaffold> {
                 rail
                     ? _AdminRail(current: page.section, onGo: _go)
                     : SizedBox(width: 248, child: _AdminSidebar(current: page.section, onGo: _go)),
-                Expanded(child: Column(children: [header, Expanded(child: page.body)])),
+                Expanded(child: Column(children: [header, Expanded(child: body)])),
               ],
             ),
           ),

@@ -129,6 +129,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               ResponsiveGrid(
                 minTileWidth: 220,
                 maxColumns: 3,
+                spacing: 10,
+                runSpacing: 10,
                 children: [
                   StatTile(label: 'Users', value: v(m.users), icon: Icons.group_outlined, onTap: () => go(AppRoutes.adminUsers)),
                   StatTile(label: 'Cars on sale', value: v(m.liveListings), icon: Icons.directions_car_outlined, onTap: () => go(AppRoutes.adminListings)),

@@ -139,44 +139,43 @@ class _AdminServicesScreenState extends State<AdminServicesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final compact = Breakpoints.isCompact(context);
     return AppScaffold(
       section: NavSection.adminServices,
       title: 'Workshop',
-      floatingActionButton: Breakpoints.isCompact(context)
+      floatingActionButton: compact
           ? FloatingActionButton.extended(onPressed: _edit, icon: const Icon(Icons.add_rounded), label: const Text('New service'))
           : null,
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator(
-          onRefresh: _paged.refresh,
-          child: AnimatedBuilder(
-            animation: _paged,
-            builder: (context, _) => SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: PageContainer(
-                maxWidth: 1000,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    PageHeader(
-                      title: 'Service catalog',
-                      subtitle: _paged.meta == null
-                          ? 'Create and manage the services customers can book.'
-                          : '${formatCount(_paged.meta!.total)} service${_paged.meta!.total == 1 ? '' : 's'} match the current filters.',
-                      actions: Breakpoints.isCompact(context)
-                          ? const []
-                          : [FilledButton.icon(onPressed: _edit, icon: const Icon(Icons.add_rounded), label: const Text('New service'))],
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    _filters(),
-                    const SizedBox(height: AppSpacing.lg),
-                    if (_paged.loading && _paged.hasData) const Padding(padding: EdgeInsets.only(bottom: 12), child: LinearProgressIndicator(minHeight: 3)),
-                    _body(),
-                    const SizedBox(height: AppSpacing.xl),
-                    PaginationBar(meta: _paged.meta, busy: _paged.loading, itemLabel: 'services', onPageChanged: _paged.goTo),
-                    const SizedBox(height: 90),
-                  ],
-                ),
+      body: RefreshIndicator(
+        onRefresh: _paged.refresh,
+        child: AnimatedBuilder(
+          animation: _paged,
+          builder: (context, _) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: PageContainer(
+              maxWidth: 1000,
+              verticalPadding: compact ? 16 : 28,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PageHeader(
+                    title: 'Service catalog',
+                    subtitle: _paged.meta == null
+                        ? 'Create and manage the services customers can book.'
+                        : '${formatCount(_paged.meta!.total)} service${_paged.meta!.total == 1 ? '' : 's'} match the current filters.',
+                    actions: compact
+                        ? const []
+                        : [FilledButton.icon(onPressed: _edit, icon: const Icon(Icons.add_rounded), label: const Text('New service'))],
+                  ),
+                  SizedBox(height: compact ? 12 : 16),
+                  _filters(),
+                  SizedBox(height: compact ? 12 : 18),
+                  if (_paged.loading && _paged.hasData) const Padding(padding: EdgeInsets.only(bottom: 12), child: LinearProgressIndicator(minHeight: 3)),
+                  _body(),
+                  const SizedBox(height: AppSpacing.xl),
+                  PaginationBar(meta: _paged.meta, busy: _paged.loading, itemLabel: 'services', onPageChanged: _paged.goTo),
+                  const SizedBox(height: 90),
+                ],
               ),
             ),
           ),

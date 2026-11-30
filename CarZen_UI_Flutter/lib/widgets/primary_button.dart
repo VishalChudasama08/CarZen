@@ -37,7 +37,7 @@ class PrimaryButton extends StatelessWidget {
     final onTap = isLoading ? null : onPressed;
     return SizedBox(
       width: double.infinity,
-      height: 50,
+      height: 44,
       child: accent
           ? ElevatedButton(onPressed: onTap, child: child)
           : FilledButton(

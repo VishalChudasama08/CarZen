@@ -60,8 +60,8 @@ class AdminPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             PageHeader(title: title, subtitle: subtitle, actions: actions),
-            if (filters != null) ...[const SizedBox(height: 18), filters!],
-            SizedBox(height: compact ? 16 : 20),
+            if (filters != null) ...[SizedBox(height: compact ? 12 : 16), filters!],
+            SizedBox(height: compact ? 12 : 18),
             child,
           ],
         ),
@@ -115,7 +115,7 @@ class AdminTable<T> extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final item in items) Padding(padding: const EdgeInsets.only(bottom: 10), child: _card(context, item)),
+            for (final item in items) Padding(padding: const EdgeInsets.only(bottom: 8), child: _card(context, item)),
           ],
         );
       },
@@ -192,7 +192,7 @@ class AdminTable<T> extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.md),
         onTap: onTap == null ? null : () => onTap!(item),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+          padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadii.md),
             border: Border.all(color: AppColors.divider),
@@ -203,25 +203,47 @@ class AdminTable<T> extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: DefaultTextStyle.merge(style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15), child: cardTitle(item))),
+                  Expanded(
+                    child: DefaultTextStyle.merge(
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, height: 1.25),
+                      child: cardTitle(item),
+                    ),
+                  ),
                   if (cardBadge != null) ...[const SizedBox(width: 8), cardBadge!(item)],
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 5),
               for (final c in cardColumns)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  padding: const EdgeInsets.symmetric(vertical: 1.5),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(width: 110, child: Text(c.label, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary))),
-                      Expanded(child: Align(alignment: Alignment.centerLeft, child: c.cell(item))),
+                      SizedBox(width: 104, child: Text(c.label, style: const TextStyle(fontSize: 13, height: 1.25, color: AppColors.textSecondary))),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: DefaultTextStyle.merge(style: const TextStyle(height: 1.25), child: c.cell(item)),
+                        ),
+                      ),
                     ],
                   ),
                 ),
               if (itemActions.isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Wrap(spacing: 6, runSpacing: 6, children: itemActions),
+                const SizedBox(height: 5),
+                Theme(
+                  data: Theme.of(context).copyWith(
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    iconButtonTheme: IconButtonThemeData(
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size(34, 34),
+                        padding: EdgeInsets.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                    ),
+                  ),
+                  child: Wrap(spacing: 6, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: itemActions),
+                ),
               ],
             ],
           ),
@@ -339,11 +361,16 @@ class RowAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const size = Size(0, 34);
-    const pad = EdgeInsets.symmetric(horizontal: 12);
+    const pad = EdgeInsets.symmetric(horizontal: 11);
     if (primary) {
       return FilledButton(
         onPressed: onPressed,
-        style: FilledButton.styleFrom(minimumSize: size, padding: pad, textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
+        style: FilledButton.styleFrom(
+          minimumSize: size,
+          padding: pad,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+        ),
         child: Text(label),
       );
     }
@@ -352,6 +379,7 @@ class RowAction extends StatelessWidget {
       style: OutlinedButton.styleFrom(
         minimumSize: size,
         padding: pad,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         foregroundColor: destructive ? AppColors.danger : AppColors.ink,
         side: BorderSide(color: destructive ? AppColors.danger.withValues(alpha: 0.5) : AppColors.lineStrong),
         textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
@@ -367,7 +395,7 @@ class AdminFilterBar extends StatelessWidget {
   const AdminFilterBar({super.key, required this.children});
 
   @override
-  Widget build(BuildContext context) => Wrap(spacing: 12, runSpacing: 12, crossAxisAlignment: WrapCrossAlignment.center, children: children);
+  Widget build(BuildContext context) => Wrap(spacing: 10, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: children);
 }
 
 /// Search box for admin lists; submits on Enter or the search button.
@@ -505,7 +533,7 @@ class StatTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppRadii.lg),
         child: Container(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadii.lg),
             border: Border.all(color: attention ? AppColors.plate : AppColors.divider, width: attention ? 2 : 1),
@@ -521,8 +549,8 @@ class StatTile extends StatelessWidget {
                   if (onTap != null) const Icon(Icons.chevron_right, size: 20, color: AppColors.textTertiary),
                 ],
               ),
-              const SizedBox(height: 12),
-              Text(value, style: AppText.price(30)),
+              const SizedBox(height: 3),
+              Text(value, style: AppText.price(24)),
               if (detail != null) ...[
                 const SizedBox(height: 2),
                 Text(detail!, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),

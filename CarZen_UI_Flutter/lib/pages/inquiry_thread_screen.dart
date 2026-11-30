@@ -353,12 +353,12 @@ class _Bubble extends StatelessWidget {
         alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
           constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width < 600 ? MediaQuery.sizeOf(context).width * 0.82 : 520),
-          margin: const EdgeInsets.symmetric(vertical: 5),
+          margin: const EdgeInsets.symmetric(vertical: 4),
           child: Column(
             crossAxisAlignment: isMine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
                 decoration: BoxDecoration(
                   color: isMine ? AppColors.ink : AppColors.surface,
                   borderRadius: BorderRadius.only(
@@ -401,7 +401,7 @@ class _Composer extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            padding: const EdgeInsets.fromLTRB(10, 7, 10, 7),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -424,6 +424,7 @@ class _Composer extends StatelessWidget {
                         hintText: 'Write a message',
                         counterText: '',
                         isDense: true,
+                        contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                         fillColor: AppColors.background,
                         border: OutlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(AppRadii.md))),
                         enabledBorder: OutlineInputBorder(borderSide: BorderSide.none, borderRadius: BorderRadius.all(Radius.circular(AppRadii.md))),
@@ -434,7 +435,7 @@ class _Composer extends StatelessWidget {
                 const SizedBox(width: 8),
                 IconButton.filled(
                   tooltip: 'Send message',
-                  style: IconButton.styleFrom(minimumSize: const Size(48, 48), backgroundColor: AppColors.ink),
+                  style: IconButton.styleFrom(minimumSize: const Size(42, 42), backgroundColor: AppColors.ink),
                   onPressed: sending ? null : onSend,
                   icon: sending
                       ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))

@@ -185,6 +185,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     if (unread > 0)
                       OutlinedButton.icon(
                         onPressed: _markingAll ? null : _markAllRead,
+                        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 38), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8)),
                         icon: _markingAll
                             ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                             : const Icon(Icons.done_all, size: 18),
@@ -262,7 +263,7 @@ class _NotificationTile extends StatelessWidget {
           onTap: busy ? null : onTap,
           borderRadius: BorderRadius.circular(AppRadii.md),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
+            padding: const EdgeInsets.fromLTRB(11, 10, 4, 10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadii.md),
               border: Border.all(color: unread ? AppColors.lineStrong : AppColors.divider),
@@ -295,7 +296,7 @@ class _NotificationTile extends StatelessWidget {
                           if (unread)
                             Container(
                               margin: const EdgeInsets.only(left: 8),
-                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                               decoration: BoxDecoration(color: AppColors.plate, borderRadius: BorderRadius.circular(AppRadii.xs)),
                               child: const Text('New', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.ink)),
                             ),

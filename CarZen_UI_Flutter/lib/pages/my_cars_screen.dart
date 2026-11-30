@@ -206,10 +206,10 @@ class _Overview extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
             Wrap(
-              spacing: 10,
-              runSpacing: 10,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 OutlinedButton.icon(
                   onPressed: () => Navigator.of(context).pushNamed(AppRoutes.sales),
@@ -257,7 +257,7 @@ class _StatTile extends StatelessWidget {
           button: onTap != null,
           excludeSemantics: true,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
             child: Row(
               children: [
                 Icon(icon, color: AppColors.textSecondary, size: 22),
@@ -315,7 +315,7 @@ class _OwnedCarCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(10),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

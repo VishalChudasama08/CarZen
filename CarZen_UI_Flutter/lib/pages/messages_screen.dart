@@ -223,7 +223,7 @@ class _ConversationTile extends StatelessWidget {
     final tile = InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: selected ? AppColors.chromeTint : null,
           border: flat ? const Border(bottom: BorderSide(color: AppColors.divider)) : null,

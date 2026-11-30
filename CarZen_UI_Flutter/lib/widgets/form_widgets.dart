@@ -11,7 +11,7 @@ class FormPanel extends StatelessWidget {
   final Widget? trailing;
   final EdgeInsetsGeometry padding;
 
-  const FormPanel({super.key, required this.title, this.subtitle, required this.children, this.trailing, this.padding = const EdgeInsets.all(20)});
+  const FormPanel({super.key, required this.title, this.subtitle, required this.children, this.trailing, this.padding = const EdgeInsets.all(16)});
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class FormPanel extends StatelessWidget {
               ?trailing,
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           ...children,
         ],
       ),
@@ -92,12 +92,12 @@ class ChoiceField<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           FieldLabel(label, required: required),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -150,12 +150,12 @@ class DropdownField<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           FieldLabel(label, required: required),
-          const SizedBox(height: 6),
+          const SizedBox(height: 5),
           DropdownButtonFormField<T>(
             key: ValueKey('$label-$value-${items.length}'),
             initialValue: value,
@@ -204,12 +204,12 @@ class DateField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           FieldLabel(label, required: required),
-          const SizedBox(height: 6),
+          const SizedBox(height: 5),
           InkWell(
             borderRadius: BorderRadius.circular(AppRadii.sm),
             onTap: () async {

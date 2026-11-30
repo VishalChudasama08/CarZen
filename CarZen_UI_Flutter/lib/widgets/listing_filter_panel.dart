@@ -27,10 +27,18 @@ const _kmPresets = <num>[25000, 50000, 75000, 100000];
 class ListingFilterPanel extends StatefulWidget {
   final ListingFilters initial;
   final List<CatalogBrand> brands;
+  final bool brandsLoading;
   final ValueChanged<ListingFilters> onApply;
   final bool instant;
 
-  const ListingFilterPanel({super.key, required this.initial, required this.brands, required this.onApply, this.instant = false});
+  const ListingFilterPanel({
+    super.key,
+    required this.initial,
+    required this.brands,
+    required this.onApply,
+    this.brandsLoading = false,
+    this.instant = false,
+  });
 
   @override
   State<ListingFilterPanel> createState() => _ListingFilterPanelState();
@@ -98,7 +106,12 @@ class _ListingFilterPanelState extends State<ListingFilterPanel> {
     _city.text = f.city ?? '';
     final brandId = _brandId;
     if (brandChanged) _models = const [];
-    if (brandId != null && (brandChanged || _models.isEmpty)) {
+    if (brandId == null) {
+      _modelsLoading = false;
+      _modelsError = null;
+    } else if (brandChanged || _models.isEmpty) {
+      _modelsLoading = true;
+      _modelsError = null;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && _brandId == brandId) _loadModels(brandId);
       });
@@ -119,7 +132,7 @@ class _ListingFilterPanelState extends State<ListingFilterPanel> {
         if (_modelId != null && !_models.any((m) => m.id == _modelId)) _modelId = null;
       });
     } on ApiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || _brandId != brandId) return;
       setState(() {
         _modelsLoading = false;
         _modelsError = e.message;
@@ -233,9 +246,28 @@ class _ListingFilterPanelState extends State<ListingFilterPanel> {
     );
   }
 
+  List<DropdownMenuItem<int?>> _catalogItems<T>(
+    List<T> items,
+    int Function(T) idOf,
+    String Function(T) labelOf,
+    String anyLabel,
+  ) {
+    final seen = <int>{};
+    return [
+      DropdownMenuItem<int?>(value: null, child: Text(anyLabel)),
+      for (final item in items)
+        if (seen.add(idOf(item)))
+          DropdownMenuItem<int?>(value: idOf(item), child: Text(labelOf(item))),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final budgetIndex = listingBudgets.indexWhere((b) => _lakh(_minPrice) == b.$2 && _lakh(_maxPrice) == b.$3);
+    final brandItems = _catalogItems(widget.brands, (b) => b.id, (b) => b.name, 'Any brand');
+    final selectedBrandId = brandItems.any((item) => item.value == _brandId) ? _brandId : null;
+    final modelItems = _catalogItems(_models, (m) => m.id, (m) => m.name, 'Any model');
+    final selectedModelId = modelItems.any((item) => item.value == _modelId) ? _modelId : null;
     return Form(
       key: _formKey,
       child: Column(
@@ -246,26 +278,28 @@ class _ListingFilterPanelState extends State<ListingFilterPanel> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                DropdownButtonFormField<int?>(
-                  style: const TextStyle(fontSize: 15, color: AppColors.textPrimary, fontFamily: AppText.body),
-                  key: ValueKey('brand-$_brandId'),
-                  initialValue: _brandId,
-                  isExpanded: true,
-                  decoration: const InputDecoration(isDense: true, labelText: 'Brand'),
-                  items: [
-                    const DropdownMenuItem<int?>(value: null, child: Text('Any brand')),
-                    for (final b in widget.brands) DropdownMenuItem<int?>(value: b.id, child: Text(b.name)),
-                  ],
-                  onChanged: (value) {
-                    setState(() {
-                      _brandId = value;
-                      _modelId = null;
-                      _models = const [];
-                    });
-                    if (value != null) _loadModels(value);
-                    _changed();
-                  },
-                ),
+                if (widget.brandsLoading && widget.brands.isEmpty)
+                  const LinearProgressIndicator()
+                else
+                  DropdownButtonFormField<int?>(
+                    style: const TextStyle(fontSize: 15, color: AppColors.textPrimary, fontFamily: AppText.body),
+                    key: ValueKey('brand-$selectedBrandId'),
+                    initialValue: selectedBrandId,
+                    isExpanded: true,
+                    decoration: const InputDecoration(isDense: true, labelText: 'Brand'),
+                    items: brandItems,
+                    onChanged: (value) {
+                      setState(() {
+                        _brandId = value;
+                        _modelId = null;
+                        _models = const [];
+                        _modelsLoading = value != null;
+                        _modelsError = null;
+                      });
+                      if (value != null) _loadModels(value);
+                      _changed();
+                    },
+                  ),
                 if (_brandId != null) ...[
                   const SizedBox(height: 10),
                   if (_modelsLoading)
@@ -275,14 +309,11 @@ class _ListingFilterPanelState extends State<ListingFilterPanel> {
                   else
                     DropdownButtonFormField<int?>(
                       style: const TextStyle(fontSize: 15, color: AppColors.textPrimary, fontFamily: AppText.body),
-                      key: ValueKey('model-$_brandId-$_modelId'),
-                      initialValue: _modelId,
+                      key: ValueKey('model-$_brandId-$selectedModelId'),
+                      initialValue: selectedModelId,
                       isExpanded: true,
                       decoration: const InputDecoration(isDense: true, labelText: 'Model'),
-                      items: [
-                        const DropdownMenuItem<int?>(value: null, child: Text('Any model')),
-                        for (final m in _models) DropdownMenuItem<int?>(value: m.id, child: Text(m.name)),
-                      ],
+                      items: modelItems,
                       onChanged: (value) {
                         setState(() => _modelId = value);
                         _changed();

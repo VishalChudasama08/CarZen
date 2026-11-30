@@ -2,6 +2,7 @@ import 'package:carzen_flutter/models/service_models.dart';
 import 'package:carzen_flutter/services/api_exception.dart';
 import 'package:carzen_flutter/services/service_request_api.dart';
 import 'package:carzen_flutter/theme/app_theme.dart';
+import 'package:carzen_flutter/utils/breakpoints.dart';
 import 'package:carzen_flutter/utils/formatters.dart';
 import 'package:carzen_flutter/widgets/network_photo.dart';
 import 'package:carzen_flutter/widgets/page_container.dart';
@@ -70,44 +71,43 @@ class _AdminServiceRequestsScreenState extends State<AdminServiceRequestsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final compact = Breakpoints.isCompact(context);
     return AppScaffold(
       section: NavSection.adminServiceRequests,
       title: 'Workshop',
-      body: SafeArea(
-        bottom: false,
-        child: RefreshIndicator(
-          onRefresh: _paged.refresh,
-          child: AnimatedBuilder(
-            animation: _paged,
-            builder: (context, _) => SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: PageContainer(
-                maxWidth: 1000,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    PageHeader(
-                      title: 'Service requests',
-                      subtitle: _paged.meta == null
-                          ? 'Review, schedule and complete customer bookings.'
-                          : '${formatCount(_paged.meta!.total)} request${_paged.meta!.total == 1 ? '' : 's'} ${_status == null ? 'in total' : 'with status ${_status!.label.toLowerCase()}'}.',
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(children: [
-                        _chip('All', null),
-                        for (final s in ServiceRequestStatus.values) _chip(s.label, s),
-                      ]),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    if (_paged.loading && _paged.hasData) const Padding(padding: EdgeInsets.only(bottom: 12), child: LinearProgressIndicator(minHeight: 3)),
-                    _body(),
-                    const SizedBox(height: AppSpacing.xl),
-                    PaginationBar(meta: _paged.meta, busy: _paged.loading, itemLabel: 'requests', onPageChanged: _paged.goTo),
-                    const SizedBox(height: 40),
-                  ],
-                ),
+      body: RefreshIndicator(
+        onRefresh: _paged.refresh,
+        child: AnimatedBuilder(
+          animation: _paged,
+          builder: (context, _) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: PageContainer(
+              maxWidth: 1000,
+              verticalPadding: compact ? 16 : 28,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PageHeader(
+                    title: 'Service requests',
+                    subtitle: _paged.meta == null
+                        ? 'Review, schedule and complete customer bookings.'
+                        : '${formatCount(_paged.meta!.total)} request${_paged.meta!.total == 1 ? '' : 's'} ${_status == null ? 'in total' : 'with status ${_status!.label.toLowerCase()}'}.',
+                  ),
+                  SizedBox(height: compact ? 12 : 16),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(children: [
+                      _chip('All', null),
+                      for (final s in ServiceRequestStatus.values) _chip(s.label, s),
+                    ]),
+                  ),
+                  SizedBox(height: compact ? 12 : 18),
+                  if (_paged.loading && _paged.hasData) const Padding(padding: EdgeInsets.only(bottom: 12), child: LinearProgressIndicator(minHeight: 3)),
+                  _body(),
+                  const SizedBox(height: AppSpacing.xl),
+                  PaginationBar(meta: _paged.meta, busy: _paged.loading, itemLabel: 'requests', onPageChanged: _paged.goTo),
+                  const SizedBox(height: 40),
+                ],
               ),
             ),
           ),
@@ -124,6 +124,9 @@ class _AdminServiceRequestsScreenState extends State<AdminServiceRequestsScreen>
         label: Text(label),
         selected: on,
         showCheckmark: false,
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        visualDensity: const VisualDensity(vertical: -1),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 6),
         selectedColor: AppColors.cyanTint,
         side: BorderSide(color: on ? AppColors.secondary : AppColors.divider),
         labelStyle: TextStyle(fontWeight: FontWeight.w700, color: on ? AppColors.secondary : AppColors.textPrimary),

@@ -155,8 +155,8 @@ class ServiceCard extends StatelessWidget {
                                   onPressed: onToggle,
                                   style: FilledButton.styleFrom(
                                     backgroundColor: AppColors.secondary,
-                                    minimumSize: const Size(0, 40),
-                                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                                    minimumSize: const Size(0, 36),
+                                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
                                   ),
                                   icon: const Icon(Icons.check_rounded, size: 18),
                                   label: const Text('Added'),
@@ -164,8 +164,8 @@ class ServiceCard extends StatelessWidget {
                               : OutlinedButton.icon(
                                   onPressed: onToggle,
                                   style: OutlinedButton.styleFrom(
-                                    minimumSize: const Size(0, 40),
-                                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                                    minimumSize: const Size(0, 36),
+                                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
                                   ),
                                   icon: const Icon(Icons.add_rounded, size: 18),
                                   label: const Text('Add'),

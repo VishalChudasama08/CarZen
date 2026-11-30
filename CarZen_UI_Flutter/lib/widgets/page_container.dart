@@ -99,10 +99,10 @@ class PageHeader extends StatelessWidget {
           child: Text(title, style: compact ? AppText.heading(23) : Theme.of(context).textTheme.headlineLarge),
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
-            child: Text(subtitle!, style: const TextStyle(fontSize: 15, height: 1.5, color: AppColors.textSecondary)),
+            child: Text(subtitle!, style: const TextStyle(fontSize: 14.5, height: 1.35, color: AppColors.textSecondary)),
           ),
         ],
       ],
@@ -191,8 +191,8 @@ class ResponsiveGrid extends StatelessWidget {
     required this.children,
     this.minTileWidth = 260,
     this.maxColumns = 4,
-    this.spacing = 16,
-    this.runSpacing = 16,
+    this.spacing = 12,
+    this.runSpacing = 12,
   });
 
   @override

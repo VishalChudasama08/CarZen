@@ -42,6 +42,7 @@ class _BrowseListingsScreenState extends State<BrowseListingsScreen> {
 
   late ListingFilters _filters;
   List<CatalogBrand> _brands = const [];
+  bool _brandsLoading = true;
   Map<int, String> _modelNames = const {};
   List<ListingDetail> _listings = const [];
   Set<int> _favoriteCarIds = {};
@@ -71,11 +72,19 @@ class _BrowseListingsScreenState extends State<BrowseListingsScreen> {
   }
 
   Future<void> _loadBrands() async {
+    var brands = _brands;
     try {
       final page = await _catalog.listBrands(limit: 100, isActive: true);
-      if (mounted) setState(() => _brands = page.data);
+      brands = page.data;
     } on ApiException {
       // Brand filter becomes unavailable; the rest of the page still works.
+    } finally {
+      if (mounted) {
+        setState(() {
+          _brands = brands;
+          _brandsLoading = false;
+        });
+      }
     }
   }
 
@@ -216,6 +225,7 @@ class _BrowseListingsScreenState extends State<BrowseListingsScreen> {
                 child: ListingFilterPanel(
                   initial: _filters,
                   brands: _brands,
+                  brandsLoading: _brandsLoading,
                   onApply: (filters) {
                     Navigator.of(sheetContext).pop();
                     _applyPanel(filters);
@@ -302,7 +312,13 @@ class _BrowseListingsScreenState extends State<BrowseListingsScreen> {
                           children: [
                             Text('Filters', style: AppText.heading(17)),
                             const SizedBox(height: 16),
-                            ListingFilterPanel(initial: _filters, brands: _brands, onApply: _applyPanel, instant: true),
+                            ListingFilterPanel(
+                              initial: _filters,
+                              brands: _brands,
+                              brandsLoading: _brandsLoading,
+                              onApply: _applyPanel,
+                              instant: true,
+                            ),
                           ],
                         ),
                       ),
@@ -511,12 +527,12 @@ class _FilterButton extends StatelessWidget {
     final button = iconOnly
         ? OutlinedButton(
             onPressed: onTap,
-            style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48), padding: EdgeInsets.zero),
+            style: OutlinedButton.styleFrom(minimumSize: const Size(42, 42), padding: EdgeInsets.zero),
             child: Icon(Icons.tune, semanticLabel: label),
           )
         : OutlinedButton.icon(
             onPressed: onTap,
-            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 42), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8)),
             icon: const Icon(Icons.tune, size: 20),
             label: Text(label),
           );
@@ -549,8 +565,8 @@ class _SortMenu extends StatelessWidget {
           ),
       ],
       child: Container(
-        height: 48,
-        padding: EdgeInsets.symmetric(horizontal: iconOnly ? 12 : 14),
+        height: 42,
+        padding: EdgeInsets.symmetric(horizontal: iconOnly ? 10 : 12),
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadii.sm),

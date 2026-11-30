@@ -26,13 +26,13 @@ class AuthLayout extends StatelessWidget {
     final wide = width >= 1000;
     final narrow = width < 380;
 
-    final form = Padding(padding: EdgeInsets.all(wide ? 44 : (narrow ? 18 : 28)), child: child);
+    final form = Padding(padding: EdgeInsets.all(wide ? 40 : (narrow ? 14 : 20)), child: child);
 
     if (!wide) {
       return SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(narrow ? 12 : 16, 20, narrow ? 12 : 16, 32),
+            padding: EdgeInsets.fromLTRB(narrow ? 10 : 14, 16, narrow ? 10 : 14, 24),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: Container(

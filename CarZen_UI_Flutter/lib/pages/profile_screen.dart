@@ -212,15 +212,15 @@ class _ProfileCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(AppRadii.lg)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              UserAvatar(initials: user.initials, size: 56, background: AppColors.plate, foreground: AppColors.ink),
-              const SizedBox(width: 14),
+              UserAvatar(initials: user.initials, size: 52, background: AppColors.plate, foreground: AppColors.ink),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -233,17 +233,19 @@ class _ProfileCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 12),
           _darkRow(Icons.mail_outline, user.email),
           _darkRow(Icons.phone_outlined, user.phoneNumber ?? 'No phone number added'),
           if (user.createdAtDate != null) _darkRow(Icons.calendar_today_outlined, 'Member since ${formatDate(user.createdAtDate)}'),
           if (user.isAdmin) _darkRow(Icons.shield_outlined, 'Administrator'),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           OutlinedButton(
             onPressed: onEdit,
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.white,
               backgroundColor: Colors.transparent,
+              minimumSize: const Size(0, 38),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               side: BorderSide(color: Colors.white.withValues(alpha: 0.35)),
             ),
             child: const Text('Edit profile'),
@@ -254,7 +256,7 @@ class _ProfileCard extends StatelessWidget {
   }
 
   Widget _darkRow(IconData icon, String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.only(bottom: 5),
         child: Row(
           children: [
             Icon(icon, size: 17, color: AppColors.textOnDarkMuted),
@@ -296,18 +298,20 @@ class _GroupPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
             child: Semantics(header: true, child: Text(group.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textSecondary))),
           ),
           for (final l in group.links)
             ListTile(
-              leading: Icon(l.icon, size: 22),
+              leading: Icon(l.icon, size: 21),
               title: Text(l.label),
               trailing: const Icon(Icons.chevron_right, color: AppColors.textSecondary),
               onTap: () => onGo(l.route),
-              visualDensity: const VisualDensity(vertical: -1),
+              minTileHeight: 40,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14),
+              visualDensity: const VisualDensity(vertical: -3),
             ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
         ],
       ),
     );
@@ -343,7 +347,7 @@ class _OverviewPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadii.lg),
@@ -353,13 +357,13 @@ class _OverviewPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(title, style: AppText.heading(16)),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           LayoutBuilder(builder: (context, c) {
             final cols = c.maxWidth >= 560 ? items.length : 2;
-            final w = (c.maxWidth - (cols - 1) * 10) / cols;
+            final w = (c.maxWidth - (cols - 1) * 8) / cols;
             return Wrap(
-              spacing: 10,
-              runSpacing: 10,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 for (final i in items)
                   SizedBox(
@@ -375,12 +379,12 @@ class _OverviewPanel extends StatelessWidget {
                           label: '${i.$1}: ${i.$2 ?? 'loading'}',
                           excludeSemantics: true,
                           child: Padding(
-                            padding: const EdgeInsets.all(12),
+                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                loading ? const SkeletonBox(width: 30, height: 24) : Text('${i.$2 ?? 0}', style: AppText.price(24)),
-                                const SizedBox(height: 4),
+                                loading ? const SkeletonBox(width: 30, height: 24) : Text('${i.$2 ?? 0}', style: AppText.price(22)),
+                                const SizedBox(height: 2),
                                 Text(i.$1, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
                               ],
                             ),

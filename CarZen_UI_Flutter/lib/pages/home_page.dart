@@ -409,7 +409,7 @@ class _SearchField extends StatelessWidget {
         enabledBorder: InputBorder.none,
         focusedBorder: InputBorder.none,
         filled: false,
-        contentPadding: EdgeInsets.symmetric(vertical: 16),
+        contentPadding: EdgeInsets.symmetric(vertical: 12),
       ),
     );
     return Semantics(
@@ -417,14 +417,17 @@ class _SearchField extends StatelessWidget {
       container: true,
       child: Container(
         constraints: const BoxConstraints(maxWidth: 560),
-        padding: const EdgeInsets.fromLTRB(4, 4, 6, 4),
+        padding: const EdgeInsets.fromLTRB(4, 3, 4, 3),
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(AppRadii.md)),
         child: Row(
           children: [
             Expanded(child: field),
             ElevatedButton(
               onPressed: onSearch,
-              style: ElevatedButton.styleFrom(minimumSize: Size(compact ? 64 : 112, 46)),
+              style: ElevatedButton.styleFrom(
+                minimumSize: Size(compact ? 52 : 104, 40),
+                padding: compact ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              ),
               child: compact ? const Icon(Icons.arrow_forward, semanticLabel: 'Search') : const Text('Search'),
             ),
           ],
@@ -448,7 +451,7 @@ class _DarkChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadii.pill),
         hoverColor: Colors.white.withValues(alpha: 0.08),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadii.pill),
             border: Border.all(color: Colors.white.withValues(alpha: 0.28)),

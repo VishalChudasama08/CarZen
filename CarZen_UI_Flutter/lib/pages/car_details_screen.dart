@@ -541,7 +541,7 @@ class _StickyActions extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
             child: Row(
               children: [
                 Expanded(
@@ -560,13 +560,13 @@ class _StickyActions extends StatelessWidget {
                 IconButton.outlined(
                   tooltip: 'Message the seller',
                   onPressed: onAsk,
-                  style: IconButton.styleFrom(minimumSize: const Size(48, 48), side: const BorderSide(color: AppColors.lineStrong)),
+                  style: IconButton.styleFrom(minimumSize: const Size(42, 42), side: const BorderSide(color: AppColors.lineStrong)),
                   icon: const Icon(Icons.chat_bubble_outline),
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
                   onPressed: (busy || listing.listingStatus != ListingStatus.active) ? null : onOrder,
-                  style: ElevatedButton.styleFrom(minimumSize: Size(narrow ? 120 : 150, 48), padding: const EdgeInsets.symmetric(horizontal: 14)),
+                  style: ElevatedButton.styleFrom(minimumSize: Size(narrow ? 104 : 136, 42), padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8)),
                   child: busy
                       ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.4, color: AppColors.ink))
                       : Text(narrow ? 'Request' : 'Request to buy'),

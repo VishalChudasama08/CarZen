@@ -160,6 +160,9 @@ class SegmentFilter<T> extends StatelessWidget {
                 label: Text(o.$2),
                 selected: o.$1 == selected,
                 showCheckmark: false,
+                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                visualDensity: const VisualDensity(vertical: -1),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 6),
                 labelStyle: TextStyle(
                   fontWeight: FontWeight.w600,
                   fontSize: 13.5,

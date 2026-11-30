@@ -73,12 +73,12 @@ class _AuthTextFieldState extends State<AuthTextField> {
             : (widget.maxLines > 1 ? TextInputType.multiline : TextInputType.text));
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           FieldLabel(label, required: required),
-          const SizedBox(height: 6),
+          const SizedBox(height: 5),
           TextFormField(
             controller: widget.controller,
             focusNode: widget.focusNode,

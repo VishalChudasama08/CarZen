@@ -81,7 +81,7 @@ class _ListingCardState extends State<ListingCard> {
   String? get _photo => widget.listing.car.media.cover?.absoluteUrl(ApiConfig.baseUrl);
   int get _photoCount => widget.listing.car.media.where((m) => m.mediaType == MediaType.image).length;
 
-  Widget _favorite({double size = 36}) {
+  Widget _favorite({double size = 32}) {
     if (widget.onFavoriteToggle == null) return const SizedBox.shrink();
     final fav = widget.isFavorite;
     return Tooltip(
@@ -134,7 +134,7 @@ class _ListingCardState extends State<ListingCard> {
               aspectRatio: 4 / 3,
               child: NetworkPhoto(url: _photo, cacheWidth: 520, fallbackLabel: 'No photos yet'),
             ),
-            Positioned(top: 10, right: 10, child: _favorite()),
+            Positioned(top: 8, right: 8, child: _favorite()),
             Positioned(
               left: 10,
               bottom: 10,
@@ -152,7 +152,7 @@ class _ListingCardState extends State<ListingCard> {
           ],
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 11),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -187,7 +187,7 @@ class _ListingCardState extends State<ListingCard> {
     final listing = widget.listing;
     final car = listing.car;
     return Padding(
-      padding: const EdgeInsets.all(10),
+      padding: const EdgeInsets.all(8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -205,7 +205,7 @@ class _ListingCardState extends State<ListingCard> {
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -222,7 +222,7 @@ class _ListingCardState extends State<ListingCard> {
                       ),
                     ),
                     if (widget.onFavoriteToggle != null)
-                      Transform.translate(offset: const Offset(4, -4), child: _favorite(size: 34)),
+                      Transform.translate(offset: const Offset(3, -3), child: _favorite(size: 30)),
                   ],
                 ),
                 Text(
